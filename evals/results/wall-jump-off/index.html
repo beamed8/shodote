@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switchyard</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: #161d26; color: #e5eaf0; font: 1rem system-ui, sans-serif; }
+  main { width: min(94vw, 768px); }
+  h1 { font-size: 1.4rem; }
+  canvas { width: 100%; display: block; background: #232e3a; border: 1px solid #465362; }
+  p { color: #c3cbd4; }
+</style>
+<main>
+  <h1>Switchyard</h1>
+  <canvas width="768" height="384" aria-label="Switchyard platformer. Reach the door." aria-describedby="controls wall-jump-hint"></canvas>
+  <p id="controls">← / → Move · Space Jump · R Restart</p>
+  <p id="wall-jump-hint">Press Space again while airborne against the side of a platform to jump away.</p>
+  <p id="status" role="status"></p>
+</main>
+<script src="game.js"></script>
+</html>

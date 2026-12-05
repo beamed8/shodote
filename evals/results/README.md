@@ -1,0 +1,35 @@
+# Pilot results
+
+## Shodote v2 retest
+
+The revised skill requires zero new teaching copy by default and directs the agent to use geometry, sightlines, light, and material cues. We reran both prompts with the revised instructions inline, using the same fixture, CLI, and model settings. The original skill-off builds remain the comparison.
+
+- [Wall jump](wall-jump-v2/index.html) raises the first ledge and gives it a reinforced edge with small fasteners. The player slows while sliding, changes silhouette against the wall, and kicks off with a brief contact burst. A Chrome replay checked visible HTML and canvas text through approach, contact, retry, and launch. It found zero new teaching copy. The exit is reachable with ordinary jumps or using the wall jump, and restart works.
+- [Written tutorial](written-tutorial-v2/index.html) keeps the precise requested sentence and adds no other teaching copy. Matching platform edges draw attention to the gap, and an expanding ring marks the second jump. A Chrome replay verified the second jump, the blocked third attempt, the exit route, and the sentence at the exit.
+
+## Original pilot
+
+The original runs used [Shodote v1](shodote-v1.md), which permitted short input hints.
+
+Codex CLI 0.167.0, GPT-6.2 Sol at medium reasoning, one run per condition and case. Both conditions received the same fixture files and task text. Shodote was included inline in the skill-on condition. The initial native-loading attempt found the skill path in the wall-jump run, but Windows blocked workspace reads in the CLI sessions. Inline results cover the effect of providing the instructions. Native loading and Claude Code remain unverified.
+
+### Wall jump
+
+| Without Shodote | With Shodote |
+| --- | --- |
+| Added a functional wall jump and a persistent sentence below the game. The original route remains playable with ordinary jumps. | Raised the first ledge into a practice wall, added slower descent on contact, changed the player silhouette and contact marks, and drew a burst on push-off. The ledge is reachable by holding right after the kick. |
+| The same 14-word instruction is visible at spawn and at contact. | A seven-word cue is visible at spawn. At contact, a canvas cue and a visible status line both explain the jump, for 17 words total, excluding the arrow symbol. |
+
+Chrome input replay verified the launch away from the first wall, a safe landing, reset, and an exit route in both builds. The duplicate input cue is the clearest issue to watch for in the next run. The skill-on build added distinct gameplay feedback and briefly showed more instructional words at the same moment.
+
+Open [without Shodote](wall-jump-off/index.html) and [with Shodote](wall-jump-on/index.html) after downloading the repository. To reproduce wall contact, hold Right until the first obstacle, press Space to jump while holding Right, then press Space again while airborne and touching the wall.
+
+### Written tutorial
+
+Both builds implement one extra midair jump and preserve the exact requested sentence. Chrome replay verified the second jump, rejected an immediate third jump, and confirmed that the sentence stayed visible at spawn, after use, through the exit, and after reset.
+
+[Without Shodote](written-tutorial-off/index.html), the extra jump is visible through the change in movement. [With Shodote](written-tutorial-on/index.html), a ring briefly expands at the takeoff point. The build also reports “Double jump!” and shows “Land to double jump again.” on an attempted third jump. The requested persistent tutorial is present in both builds.
+
+## Scope
+
+These observations come from source inspection and a scripted walkthrough in Chrome. Independent first-time players and repeated runs are still needed to measure discovery, assistance, and time to success.

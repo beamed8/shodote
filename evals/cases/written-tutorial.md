@@ -1,0 +1,1 @@
+Add a double jump to this platformer. Include a visible written tutorial with this exact text: "Press Space in midair to double jump." Keep the text on-screen throughout the first room, even after the player uses the move. Keep the existing movement controls and reset behavior.
