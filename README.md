@@ -11,30 +11,40 @@ Teach a mechanic through the level itself. Frame an exit with light, let a worn 
 
 ## Install
 
+**Give your agent this repository link and ask it to install Shodote in your project.**
+
+With your game project open in Codex, Claude Code, Antigravity, or another agent with project skill support, paste this into the chat.
+
+```text
+Install the Shodote skill from https://github.com/beamed8/shodote in this project.
+```
+
+For agents handling this request, the installable folder is [`skills/shodote/`](skills/shodote/) in this repository. Copy that folder into the active project's skill directory using the table below or your host's documented project path. Verify that `shodote/SKILL.md` exists there. Start a fresh session in the project if the current one hasn’t picked up the new skill.
+
+### Install from a terminal
+
 Run this from your game project. The installer lets you choose your agent. [Skills CLI documentation](https://www.skills.sh/docs)
 
 ```sh
-npx skills add beamed8/shodote --skill shodote
+npx skills add beamed8/shodote --skill shodote --copy
 ```
 
 Then ask for a feature as you normally would.
 
 > Add a wall jump to this platformer and make it available in the first room.
 
-<details>
-<summary>Manual installation</summary>
+### Project skill directories
 
-Copy the [`skills/shodote`](skills/shodote/) folder into one of these project directories, then start a fresh agent session.
-
-| Agent | Project directory |
+| Agent | Installed file relative to the game project |
 | --- | --- |
-| Codex | `.agents/skills/` |
-| Claude Code | `.claude/skills/` |
-| Other Agent Skills hosts | Your agent’s documented skill directory |
+| Codex | `.agents/skills/shodote/SKILL.md` |
+| Claude Code | `.claude/skills/shodote/SKILL.md` |
+| Antigravity | `.agents/skills/shodote/SKILL.md` |
+| Other Agent Skills hosts | `shodote/SKILL.md` inside the host’s documented project skill directory |
 
-If your agent takes project instructions directly, give it the contents of [`SKILL.md`](skills/shodote/SKILL.md). The skill itself has no engine, tool, or runtime dependencies. [Agent Skills specification](https://agentskills.io/specification) · [Codex and Claude Code directory reference](https://developers.openai.com/api/reference/cli)
+Installation requires access to GitHub and permission to write to the project. For an agent where you can only supply instructions in chat, give it the contents of [`SKILL.md`](skills/shodote/SKILL.md) for the session. The skill itself has no engine, tool, or runtime dependencies.
 
-</details>
+[Agent Skills specification](https://agentskills.io/specification) · [Codex](https://developers.openai.com/codex/skills) · [Claude Code](https://code.claude.com/docs/en/skills) · [Antigravity](https://antigravity.google/docs/skills/)
 
 ## A/B examples
 
