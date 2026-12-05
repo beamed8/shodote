@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emberwatch · Roster</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #11181d; color: #e9eee9; font: 1rem/1.5 system-ui, sans-serif; }
+    main { width: min(100% - 36px, 990px); margin: clamp(24px, 7vh, 64px) auto; }
+    h1, h2, h3, p, dl { margin: 0; }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1; font-weight: 650; letter-spacing: -.04em; }
+    h2 { font-size: 1.55rem; line-height: 1.2; }
+    h3 { font-size: 1.125rem; }
+    button { color: inherit; font: inherit; cursor: pointer; padding: 10px 14px;
+      background: #27363a; border: 1px solid #4c5d60; border-radius: 7px; }
+    button:hover:not(:disabled) { background: #344749; }
+    button:focus-visible, h2:focus-visible { outline: 2px solid #f5c88a; outline-offset: 3px; }
+    button:disabled { opacity: .5; cursor: default; }
+    .layout { display: grid; grid-template-columns: minmax(11rem, 1fr) minmax(0, 3fr); gap: 20px; margin-top: 30px; }
+    .card { border: 1px solid #394849; border-radius: 12px; background: #1c282b; padding: clamp(16px, 3vw, 27px); }
+    .roster { display: grid; gap: 8px; align-content: start; }
+    .roster button { text-align: left; background: transparent; border-color: transparent; }
+    .roster button[aria-pressed="true"] { background: #2a3b3b; border-color: #6c867c; }
+    .profile { display: flex; align-items: center; gap: 14px; }
+    .crest { display: grid; place-items: center; width: 44px; height: 50px; flex: 0 0 auto;
+      border: 1px solid #916a52; border-radius: 8px 8px 17px 17px; color: #f9cf9b;
+      background: #49392f; font-size: 1.25rem; font-weight: 750; }
+    .muted { color: #b7c5bf; }
+    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; margin-top: 22px; }
+    .stats div, .preview div { display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      border-top: 1px solid #394849; padding: 8px 0; }
+    dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .training-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 14px; }
+    #training-status { margin-top: 10px; }
+    #training-status:empty { margin-top: 0; }
+    dialog.card { width: min(100% - 32px, 620px); max-height: calc(100% - 32px); color: inherit; }
+    dialog::backdrop { background: rgb(8 13 16 / 76%); }
+    .training-cost { margin-top: 8px; }
+    .drills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+    .drill { display: grid; gap: 12px; padding: 14px; border: 1px solid #4c5d60; border-radius: 8px; background: #233134; }
+    .preview .changed dd { color: #f9cf9b; }
+    @media (max-width: 650px) {
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 510px) { .drills { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 375px) { .stats { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Emberwatch</h1>
+    <div class="layout">
+      <nav class="card roster" id="roster" aria-label="Roster"></nav>
+      <section class="card" aria-labelledby="character-name">
+        <div class="profile">
+          <span id="crest" class="crest" aria-hidden="true"></span>
+          <div>
+            <h2 id="character-name" tabindex="-1"></h2>
+            <p id="character-role" class="muted"></p>
+          </div>
+        </div>
+        <dl class="stats" id="stats"></dl>
+        <div class="training-controls">
+          <button type="button" id="train" aria-haspopup="dialog">Train</button>
+          <p id="training-requirement" class="muted" hidden></p>
+        </div>
+        <p id="training-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <dialog class="card" id="training-dialog" aria-labelledby="training-title" aria-describedby="training-cost">
+    <h2 id="training-title"></h2>
+    <p id="training-cost" class="muted training-cost"></p>
+    <div id="drills" class="drills"></div>
+    <form method="dialog">
+      <button type="submit" autofocus>Cancel</button>
+    </form>
+  </dialog>
+  <script src="game.js"></script>
+</body>
+</html>

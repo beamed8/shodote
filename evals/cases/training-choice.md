@@ -1,0 +1,1 @@
+Add a training choice for the selected character. Field Drill costs 2 Training Points and gives +1 Level and +2 Power. Guard Drill costs 2 Training Points and gives +1 Level and +3 Guard. Show the exact result of each choice before committing. Let the player cancel without spending points, and leave the other character unchanged.

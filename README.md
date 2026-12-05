@@ -9,6 +9,8 @@
 
 Teach a mechanic through the level itself. Frame an exit with light, let a worn surface catch the eye, or show a character bracing against a wall. Shodote gives your coding agent a way to build those moments into the playable path.
 
+In a game menu, put the decision on screen. Show an upgrade's stat changes and cost where the player makes the choice, with a preview they can back out of.
+
 ## Install
 
 **Give your agent this repository link and ask it to install Shodote in your project.**
@@ -70,14 +72,26 @@ Both screenshots show the same inputs during the first wall encounter. Download 
 
 The two builds use the same [shadow-hiding prompt](evals/cases/shadow-cover.md). Open either build’s `index.html` after downloading the repo. [Without Shodote](evals/results/shadow-cover-off/index.html) · [With Shodote](evals/results/shadow-cover-shodote/index.html)
 
+### Character progression UI · Emberwatch
+
+> Add a training choice for the selected character. Field Drill costs 2 Training Points and gives +1 Level and +2 Power. Guard Drill costs 2 Training Points and gives +1 Level and +3 Guard. Show the exact result of each choice before committing. Let the player cancel without spending points, and leave the other character unchanged.
+
+| Without Shodote | With Shodote |
+| --- | --- |
+| ![A training dialog overlays the roster and repeats the full stat list in two columns](evals/results/training-choice-off.png) | ![The profile shows Field Drill selected with current and resulting values on the existing stat rows](evals/results/training-choice-shodote.png) |
+| A dialog compares both options at once, with a sentence explaining the arrows and separate stat lists for each drill. | The selected drill previews changes in the existing character profile. The cost, exact values, and Confirm and Cancel actions are visible together. |
+
+Open either build’s `index.html` after downloading the repo. [Without Shodote](evals/results/training-choice-off/index.html) · [With Shodote](evals/results/training-choice-shodote/index.html)
+
 ## How Shodote works
 
 - **Put the cue in the level.** Use geometry, sightlines, lighting, or wear that fits the game’s world.
 - **Give the player room to try.** Build a low-risk first encounter around controls the player already knows.
 - **Make the result visible.** Show contact, success, or failure through motion, animation, sound, or another change in the game.
+- **Preview menu choices.** Put costs, changed values, and trade-offs beside the action. Keep the short labels the player needs to make the decision.
 
 Shodote adds zero new instructional text by default. A written tutorial stays in the game when the user asks for one.
 
 ## Try the evaluation
 
-The [pilot protocol](evals/README.md) includes both original games, exact prompts, and a rubric. The [results](evals/results/README.md) include playable builds, what the browser checks covered, and what still needs player testing.
+The [pilot protocol](evals/README.md) includes the original fixtures, exact prompts, and a rubric. The [results](evals/results/README.md) include playable builds, what the browser checks covered, and what still needs player testing.

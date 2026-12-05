@@ -1,5 +1,15 @@
 # Pilot results
 
+## Training choice in Emberwatch
+
+We supplied the same [roster fixture](../training-fixture/index.html) and [training prompt](../cases/training-choice.md) to two fresh Codex CLI sessions with GPT-6.2 Sol at medium reasoning. Shodote’s instructions were supplied inline for one run.
+
+| [Without Shodote](training-choice-off/index.html) | [With Shodote](training-choice-shodote/index.html) |
+| --- | --- |
+| A dialog shows both options simultaneously. Each option repeats all four stat rows. Two sentences describe the price and how to read the arrows. | Selecting an option previews its signed changes in the character’s existing stat rows. The price and the Confirm and Cancel controls stay next to the choices. |
+
+Browser checks covered both preview calculations, cancellation, applying Field Drill to Mira without changing Orrin, and opening the preview with Enter. The same checks at 390 px and 1024 px found no horizontal overflow. The screenshots show equivalent decision states. Actual player comprehension and time to choose remain unmeasured.
+
 ## Shadow cover in Night Relay
 
 We used the same [top-down stealth fixture](../stealth-fixture/index.html) and [prompt](../cases/shadow-cover.md) in two fresh Codex CLI sessions with GPT-6.2 Sol at medium reasoning. Shodote’s instructions were supplied inline for one run.
