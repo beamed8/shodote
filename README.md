@@ -36,7 +36,9 @@ If your agent takes project instructions directly, give it the contents of [`SKI
 
 </details>
 
-## Same prompt, two builds
+## A/B examples
+
+### Platformer · Switchyard
 
 | Without Shodote | With Shodote |
 | --- | --- |
@@ -44,6 +46,15 @@ If your agent takes project instructions directly, give it the contents of [`SKI
 | A permanent sentence explains the wall jump. | A reinforced edge draws the eye. The character slides on contact and kicks away with a brief burst. |
 
 Both screenshots show the same inputs during the first wall encounter. Download or clone the repo and open either build’s `index.html` in your browser. [Without Shodote](evals/results/wall-jump-off/index.html) · [With Shodote](evals/results/wall-jump-shodote/index.html)
+
+### Top-down stealth · Night Relay
+
+| Without Shodote | With Shodote |
+| --- | --- |
+| ![The player hides in a bordered rectangle labeled Shadow, with an explanation under the game](evals/results/shadow-cover-off.png) | ![The player crouches in a shadow cast by a cabinet as the sentry beam passes](evals/results/shadow-cover-shodote.png) |
+| Marked tiles, a standing instruction, and a hidden-state message explain cover. | A cabinet casts a shadow across the route. The player lowers their silhouette inside it and stays undetected as the beam sweeps past. |
+
+The two builds use the same [shadow-hiding prompt](evals/cases/shadow-cover.md). Open either build’s `index.html` after downloading the repo. [Without Shodote](evals/results/shadow-cover-off/index.html) · [With Shodote](evals/results/shadow-cover-shodote/index.html)
 
 ## How Shodote works
 
@@ -55,4 +66,4 @@ Shodote adds zero new instructional text by default. A written tutorial stays in
 
 ## Try the evaluation
 
-The [pilot protocol](evals/README.md) includes the original platformer, exact prompts, and a rubric. The [results](evals/results/README.md) include the playable wall-jump and written-tutorial builds, what the browser checks covered, and what still needs player testing.
+The [pilot protocol](evals/README.md) includes both original games, exact prompts, and a rubric. The [results](evals/results/README.md) include playable builds, what the browser checks covered, and what still needs player testing.

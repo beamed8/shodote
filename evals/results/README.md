@@ -1,5 +1,15 @@
 # Pilot results
 
+## Shadow cover in Night Relay
+
+We used the same [top-down stealth fixture](../stealth-fixture/index.html) and [prompt](../cases/shadow-cover.md) in two fresh Codex CLI sessions with GPT-6.2 Sol at medium reasoning. Shodote’s instructions were supplied inline for one run.
+
+| [Without Shodote](shadow-cover-off/index.html) | [With Shodote](shadow-cover-shodote/index.html) |
+| --- | --- |
+| Two bordered patches are labeled “SHADOW”. A permanent sentence explains hiding, and “Hidden in shadow.” appears in cover. | A single cabinet casts a shadow into the corridor. The player’s silhouette lowers in cover, and small brackets signal exposure outside it. No instructional text was added. |
+
+We walked right to the same spot in both builds and replayed the same sentry sweep. Exposure stayed at zero in cover. After the player walked into the open, the same sweep detected them and returned them to the start. Both builds support the original movement keys, restart, and an exit route. The check covered text in the HTML and text drawn to the canvas. Discovery by first-time players remains unmeasured.
+
 ## Environmental cues retest
 
 The revised skill requires zero new teaching copy by default and directs the agent to use geometry, sightlines, light, and material cues. We reran both prompts with the revised instructions inline, using the same fixture, CLI, and model settings. The original skill-off builds remain the comparison.

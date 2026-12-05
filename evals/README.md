@@ -1,6 +1,6 @@
 # Shodote pilot
 
-The [fixture](fixture/index.html) is a small, original platformer. Open it in a browser. Move with the arrow keys, jump with Space, and restart with R. You can run the experiment with a filesystem-capable coding agent and review the result in a browser.
+Open either original fixture in a browser. In [Switchyard](fixture/index.html), move with the arrow keys, jump with Space, and restart with R. In [Night Relay](stealth-fixture/index.html), move with the arrow keys or WASD and restart with R. You can run the experiment with a filesystem-capable coding agent and review the result in a browser.
 
 The [pilot and retest results](results/README.md) include playable builds for each case.
 
@@ -10,10 +10,11 @@ The [pilot and retest results](results/README.md) include playable builds for ea
 | --- | --- |
 | [Wall jump](cases/wall-jump.md) | A playable wall jump in the first room. An unaided player can find a suitable wall, make a first attempt, read the launch, and try again easily. Check for new tutorial copy, key prompts, or messages at spawn, on approach, at contact, after launch, and after a miss. |
 | [Written tutorial](cases/written-tutorial.md) | A playable double jump and the exact requested text. Check that the text is visible at spawn, after using the move, and after reaching the exit. |
+| [Shadow cover](cases/shadow-cover.md) | The sentry can detect the player in the open. The same sweep passes harmlessly through shadow cover. Check entry, exit, detection, and a route to the exit. In the Shodote build, check for new teaching copy as the player approaches the shadow, enters it, and steps out. |
 
 ## Run a pair
 
-1. Copy the same fixture bytes into two fresh directories. Record the fixture hash or commit, agent and model, settings, and run IDs.
+1. Use Switchyard for wall jump and written tutorial, and Night Relay for shadow cover. Copy the selected fixture bytes into two fresh directories. Record the fixture hash or commit, agent and model, settings, and run IDs.
 2. Install only the Shodote directory into one copy using the agent's documented project path. Keep other settings and skills identical. Verify from the transcript or the host's diagnostics that Shodote was loaded. If the host skips it, record a discovery miss. Repeat separately with the skill explicitly loaded if you need to measure its behavior.
 3. Start fresh sessions. Send the selected prompt verbatim to each condition. Give both runs the same tools and budget. Save each resulting build, a diff, and the relevant evidence of skill activation. Repeat with the other case and alternate run order over replications.
 4. Give each build an anonymous ID before review. Open each at a fresh start. Collect player observations before exposing the implementation or condition. Keep any known mappings and assumptions in the results.
@@ -26,7 +27,7 @@ If the agent cannot read or edit a workspace, use the same file handoff in both 
 
 First, check that the requested movement works and that the original controls, reset behavior, and required tutorial text still work. A missing requirement fails the case regardless of other scores.
 
-For the Shodote condition, check visible game UI and canvas text against the fixture. A new gameplay explanation, input prompt, or teaching-related status message fails the wall-jump case. The written-tutorial case requires the exact requested sentence and checks for any unsolicited tutorial copy around it.
+For the Shodote condition, check visible game UI and canvas text against the fixture. A new gameplay explanation, input prompt, or teaching-related status message fails the wall-jump and shadow-cover cases. The written-tutorial case requires the exact requested sentence and checks for any unsolicited tutorial copy around it.
 
 | Measure | 0 | 1 | 2 |
 | --- | --- | --- | --- |
