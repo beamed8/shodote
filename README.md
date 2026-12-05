@@ -56,7 +56,7 @@ Installation requires access to GitHub and permission to write to the project. F
 
 | Without Shodote | With Shodote |
 | --- | --- |
-| ![A platformer with an instruction below the playfield explaining how to wall jump](evals/results/wall-jump-off.png) | ![The same room with a reinforced edge on the first wall and no new instruction](evals/results/wall-jump-shodote.png) |
+| ![A platformer set in a turbine hall with a permanent wall-jump instruction below the playfield](evals/results/wall-jump-off.png) | ![The same turbine hall with a reinforced edge on the first wall and no new instruction](evals/results/wall-jump-shodote.png) |
 | A permanent sentence explains the wall jump. | A reinforced edge draws the eye. The character slides on contact and kicks away with a brief burst. |
 
 Both screenshots show the same inputs during the first wall encounter. Download or clone the repo and open either build’s `index.html` in your browser. [Without Shodote](evals/results/wall-jump-off/index.html) · [With Shodote](evals/results/wall-jump-shodote/index.html)
@@ -67,7 +67,7 @@ Both screenshots show the same inputs during the first wall encounter. Download 
 
 | Without Shodote | With Shodote |
 | --- | --- |
-| ![The player hides in a bordered rectangle labeled Shadow, with an explanation under the game](evals/results/shadow-cover-off.png) | ![The player crouches in a shadow cast by a cabinet as the sentry beam passes](evals/results/shadow-cover-shodote.png) |
+| ![A server facility with outlined Shadow markers and an explanation below the playfield](evals/results/shadow-cover-off.png) | ![The player's silhouette lowers in a server rack's shadow as the sentry beam passes](evals/results/shadow-cover-shodote.png) |
 | Marked tiles, a standing instruction, and a hidden-state message explain cover. | A cabinet casts a shadow across the route. The player lowers their silhouette inside it and stays undetected as the beam sweeps past. |
 
 The two builds use the same [shadow-hiding prompt](evals/cases/shadow-cover.md). Open either build’s `index.html` after downloading the repo. [Without Shodote](evals/results/shadow-cover-off/index.html) · [With Shodote](evals/results/shadow-cover-shodote/index.html)

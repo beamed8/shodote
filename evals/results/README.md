@@ -22,12 +22,16 @@ We used the same [top-down stealth fixture](../stealth-fixture/index.html) and [
 
 We walked right to the same spot in both builds and replayed the same sentry sweep. Exposure stayed at zero in cover. After the player walked into the open, the same sweep detected them and returned them to the start. Both builds support the original movement keys, restart, and an exit route. The check covered text in the HTML and text drawn to the canvas. Discovery by first-time players remains unmeasured.
 
+Both builds received the same [server facility art and renderer](night-relay-art/README.md) after generation. The marked patches and the cabinet's cast shadow keep their respective geometry and detection rules.
+
 ## Environmental cues retest
 
 The revised skill requires zero new teaching copy by default and directs the agent to use geometry, sightlines, light, and material cues. We reran both prompts with the revised instructions inline, using the same fixture, CLI, and model settings. The original skill-off builds remain the comparison.
 
 - [Wall jump](wall-jump-shodote/index.html) raises the first ledge and gives it a reinforced edge with small fasteners. The player slows while sliding, changes silhouette against the wall, and kicks off with a brief contact burst. A Chrome replay checked visible HTML and canvas text through approach, contact, retry, and launch. It found zero new teaching copy. The exit is reachable with ordinary jumps or using the wall jump, and restart works.
 - [Written tutorial](written-tutorial-shodote/index.html) keeps the precise requested sentence and adds no other teaching copy. Matching platform edges draw attention to the gap, and an expanding ring marks the second jump. A Chrome replay verified the second jump, the blocked third attempt, the exit route, and the sentence at the exit.
+
+The two wall-jump builds received the same [turbine hall art and renderer](switchyard-art/README.md) after generation. Both retain their original level geometry and movement rules. The wall brace, contact pose, and kick-off burst remain specific to the Shodote build.
 
 ## Original pilot
 

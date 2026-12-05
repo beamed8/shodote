@@ -1,5 +1,5 @@
 const canvas = document.querySelector('canvas');
-const ctx = canvas.getContext('2d');
+const renderSwitchyard = createSwitchyardView(canvas);
 const status = document.querySelector('#status');
 const keys = new Set();
 const controls = ['ArrowLeft', 'ArrowRight', 'Space', 'KeyR'];
@@ -111,63 +111,8 @@ function update() {
   }
 }
 
-function rect(object, color) {
-  ctx.fillStyle = color;
-  ctx.fillRect(object.x, object.y, object.w, object.h);
-}
-
-function draw() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = '#2d3947';
-  for (let x = 24; x < canvas.width; x += 48) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, canvas.height);
-    ctx.stroke();
-  }
-  for (const solid of room) {
-    rect(solid, '#465768');
-    rect({ ...solid, h: 4 }, '#7d93a6');
-  }
-
-  // A reinforced edge joins the landing to the open floor below.
-  const edge = { x: firstWall.x, y: firstWall.y + 4, w: 7, h: firstWall.h - 4 };
-  rect(edge, '#647b8e');
-  rect({ ...edge, w: 2 }, '#adc2d1');
-  for (let y = edge.y + 14; y < firstWall.y + firstWall.h; y += 20) {
-    rect({ x: edge.x + 2, y, w: 5, h: 2 }, '#3f5161');
-  }
-
-  rect(exit, complete ? '#8ee3ad' : '#e9bc68');
-  rect({ x: exit.x + 4, y: exit.y + 4, w: exit.w - 8, h: exit.h - 4 }, '#2f3944');
-  rect({ x: exit.x + 16, y: exit.y + 22, w: 3, h: 3 }, '#e9bc68');
-
-  if (burst) {
-    ctx.save();
-    ctx.globalAlpha = 1 - burst.age / 14;
-    for (let chip = 0; chip < 3; chip++) {
-      rect({
-        x: burst.x - burst.side * (4 + chip * 3 + burst.age * (0.5 + chip * 0.2)) - 1,
-        y: burst.y + (chip - 1) * (5 + burst.age * 0.5),
-        w: 3,
-        h: 2,
-      }, '#d5ecfa');
-    }
-    ctx.restore();
-  }
-
-  const body = { x: player.x, y: player.y, w: player.w, h: player.h };
-  if (player.wallSide) {
-    body.w -= 3;
-    if (player.wallSide > 0) body.x += 3;
-    const contactX = player.wallSide > 0 ? body.x + body.w - 2 : body.x;
-    rect(body, '#a6d5f6');
-    rect({ x: contactX, y: body.y + 14, w: 2, h: 11 }, '#e1f2fc');
-  } else {
-    rect(body, '#a6d5f6');
-  }
-  const eyeX = player.facing > 0 ? body.x + body.w - 8 : body.x + 4;
-  rect({ x: eyeX, y: body.y + 7, w: 4, h: 5 }, '#233341');
+function draw(now) {
+  renderSwitchyard({ room, exit, player, complete, wall: firstWall, burst, time: now });
 }
 
 const tickMs = 1000 / 60;
@@ -180,7 +125,7 @@ function frame(now) {
     update();
     accumulated -= tickMs;
   }
-  draw();
+  draw(now);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

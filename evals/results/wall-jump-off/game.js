@@ -1,5 +1,5 @@
 const canvas = document.querySelector('canvas');
-const ctx = canvas.getContext('2d');
+const renderSwitchyard = createSwitchyardView(canvas);
 const status = document.querySelector('#status');
 const keys = new Set();
 const controls = ['ArrowLeft', 'ArrowRight', 'Space', 'KeyR'];
@@ -104,29 +104,8 @@ function update() {
   }
 }
 
-function rect(object, color) {
-  ctx.fillStyle = color;
-  ctx.fillRect(object.x, object.y, object.w, object.h);
-}
-
-function draw() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = '#2d3947';
-  for (let x = 24; x < canvas.width; x += 48) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, canvas.height);
-    ctx.stroke();
-  }
-  for (const solid of room) {
-    rect(solid, '#465768');
-    rect({ ...solid, h: 4 }, '#7d93a6');
-  }
-  rect(exit, complete ? '#8ee3ad' : '#e9bc68');
-  rect({ x: exit.x + 4, y: exit.y + 4, w: exit.w - 8, h: exit.h - 4 }, '#2f3944');
-  rect({ x: exit.x + 16, y: exit.y + 22, w: 3, h: 3 }, '#e9bc68');
-  rect(player, '#a6d5f6');
-  rect({ x: player.x + 14, y: player.y + 7, w: 4, h: 5 }, '#233341');
+function draw(now) {
+  renderSwitchyard({ room, exit, player, complete, time: now });
 }
 
 const tickMs = 1000 / 60;
@@ -139,7 +118,7 @@ function frame(now) {
     update();
     accumulated -= tickMs;
   }
-  draw();
+  draw(now);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

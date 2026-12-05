@@ -1,0 +1,112 @@
+* { box-sizing: border-box; }
+
+body {
+  --ink: #edf1eb;
+  --muted: #c5cecb;
+  --accent: #eec27d;
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: #0c131a;
+  color: var(--ink);
+  font: 1rem/1.4 'Trebuchet MS', system-ui, sans-serif;
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, #101922bf, #080d13ed), var(--scene) center / cover;
+  content: '';
+}
+
+.switchyard {
+  --scene: url('switchyard-art/turbine-hall.png');
+  --frame: #74624a;
+  --edge: #d1a663;
+  --panel: #1b252a;
+}
+
+.night-relay {
+  --scene: url('night-relay-art/relay-floor.png');
+  --accent: #a2ebd2;
+  --frame: #406366;
+  --edge: #83d6bd;
+  --panel: #14262b;
+  background-color: #091318;
+}
+
+.game-screen {
+  width: min(94vw, 1168px);
+  margin: clamp(17px, 5vh, 54px) 0;
+}
+
+.game-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 13px;
+  color: var(--ink);
+  font-family: 'Arial Black', 'Trebuchet MS', sans-serif;
+  font-size: clamp(1.3rem, 3.3vw, 2.7rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  text-shadow: 0 3px #101820, 0 5px 20px #000b;
+}
+
+.game-mark {
+  width: 30px;
+  height: 27px;
+  flex: 0 0 auto;
+  border: 1px solid var(--edge);
+  background: repeating-linear-gradient(125deg, var(--accent) 0 4px, transparent 4px 8px), var(--panel);
+  box-shadow: inset 0 0 0 4px var(--panel), 0 3px 12px #0008;
+}
+
+.night-relay .game-mark {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--accent) 0 2px, transparent 3px 7px, var(--edge) 8px 9px, transparent 10px),
+    var(--panel);
+}
+
+.game-frame {
+  overflow: hidden;
+  border: 1px solid var(--frame);
+  box-shadow: 0 0 0 4px #0c1318b3, 0 20px 64px #000a;
+  background: var(--panel);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2;
+  border-bottom: 1px solid var(--frame);
+  background: #14242c;
+}
+
+.game-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 15px;
+  min-height: 42px;
+  padding: 8px clamp(10px, 1.4vw, 18px);
+  background: linear-gradient(#213039, var(--panel));
+  color: var(--muted);
+  font-size: clamp(.76rem, 1.3vw, .92rem);
+}
+
+.game-footer p { margin: 0; }
+.game-footer .hint { color: var(--ink); }
+#status { margin-left: auto; color: var(--accent); }
+#status:empty { display: none; }
+
+@media (max-width: 580px) {
+  .game-heading { gap: 8px; }
+  .game-mark { width: 24px; height: 22px; }
+  #status { margin-left: 0; }
+}

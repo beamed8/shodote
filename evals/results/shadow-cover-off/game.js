@@ -1,5 +1,5 @@
 const canvas = document.querySelector('canvas');
-const ctx = canvas.getContext('2d');
+const renderNightRelay = createNightRelayView(canvas);
 const status = document.querySelector('#status');
 const keys = new Set();
 const directions = [
@@ -103,59 +103,11 @@ function update() {
   }
 }
 
-function rect(x, y, w, h, color) {
-  ctx.fillStyle = color;
-  ctx.fillRect(x, y, w, h);
-}
-
-function draw() {
-  rect(0, 0, canvas.width, canvas.height, '#142126');
-  rect(22, 22, 724, 340, '#28393b');
-  for (let x = 26; x < 745; x += 32) rect(x, 22, 1, 340, '#304144');
-  for (let y = 26; y < 361; y += 32) rect(22, y, 724, 1, '#304144');
-  rect(31, 27, 704, 3, '#4e6261');
-  rect(31, 353, 704, 3, '#4e6261');
-
-  ctx.fillStyle = exposure > 0 ? '#f1a66d55' : '#dcca6a44';
-  ctx.beginPath();
-  ctx.moveTo(sentry.x, sentry.y);
-  for (let sample = 0; sample <= 32; sample += 1) {
-    const angle = sentry.angle + (sample / 16 - 1) * sentry.spread;
-    const distance = beamDistance(angle);
-    ctx.lineTo(sentry.x + Math.cos(angle) * distance, sentry.y + Math.sin(angle) * distance);
-  }
-  ctx.closePath();
-  ctx.fill();
-
-  for (const { x, y, w, h } of shadows) {
-    const occupied = hidden && contains({ x, y, w, h }, player.x, player.y);
-    rect(x, y, w, h, '#0c181ee8');
-    ctx.strokeStyle = occupied ? '#89bcb3' : '#527473';
-    ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
-    ctx.fillStyle = '#89aaa7';
-    ctx.font = '11px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('SHADOW', x + w / 2, y + h - 8);
-  }
-
-  for (const box of cabinets) {
-    rect(box.x + 5, box.y + 6, box.w, box.h, '#18282b');
-    rect(box.x, box.y, box.w, box.h, '#476061');
-    rect(box.x + 4, box.y + 4, box.w - 8, 3, '#6e8381');
-    for (let x = box.x + 15; x < box.x + box.w - 10; x += 23) {
-      rect(x, box.y + 16, 4, box.h - 32, '#364c4e');
-    }
-  }
-
-  rect(exit.x, exit.y, exit.w, exit.h, '#78bca2');
-  rect(exit.x + 5, exit.y + 5, exit.w - 5, exit.h - 10, '#25423b');
-  rect(sentry.x - 14, sentry.y - 14, 28, 28, '#718282');
-  rect(sentry.x - 8, sentry.y - 8, 16, 16, '#263639');
-  const lensX = sentry.x + Math.cos(sentry.angle) * 12;
-  const lensY = sentry.y + Math.sin(sentry.angle) * 12;
-  rect(lensX - 3, lensY - 3, 6, 6, exposure ? '#ffab75' : '#e6d77d');
-  rect(player.x - 7, player.y - 7, 14, 14, hidden ? '#89bcb3' : '#d9f0e6');
-  rect(player.x - 3, player.y - 3, 6, 6, hidden ? '#254743' : '#548f89');
+function draw(now) {
+  const markedShadows = shadows.map(shadow => ({
+    ...shadow, occupied: hidden && contains(shadow, player.x, player.y),
+  }));
+  renderNightRelay({ cabinets, exit, sentry, player, hidden, exposure, complete, beamDistance, markedShadows });
 }
 
 const tickMs = 1000 / 60;
@@ -168,7 +120,7 @@ function frame(now) {
     update();
     accumulated -= tickMs;
   }
-  draw();
+  draw(now);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

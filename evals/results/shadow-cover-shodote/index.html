@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Night Relay</title>
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-    background: #10181d; color: #e5efeb; font: 1rem system-ui, sans-serif; }
-  main { width: min(94vw, 768px); }
-  h1 { margin: 0 0 12px; font-size: 1.35rem; letter-spacing: .035em; }
-  canvas { width: 100%; display: block; background: #15242a; border: 1px solid #405659; }
-  p { color: #b5c5c1; }
-  #status { min-height: 1.5em; }
-</style>
-<main>
-  <h1>Night Relay</h1>
-  <canvas width="768" height="384" aria-label="Night Relay stealth room. Reach the exit."></canvas>
-  <p id="controls">Arrow keys / WASD Move · R Restart</p>
-  <p id="status" role="status"></p>
-</main>
-<script src="game.js"></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Night Relay</title>
+  <link rel="stylesheet" href="../game-presentation.css">
+</head>
+<body class="night-relay">
+  <main class="game-screen">
+    <h1 class="game-heading"><span class="game-mark" aria-hidden="true"></span>Night Relay</h1>
+    <div class="game-frame">
+      <canvas width="768" height="384" aria-label="Night Relay stealth room. Reach the exit."></canvas>
+      <footer class="game-footer">
+        <p id="controls">Arrow keys / WASD Move · R Restart</p>
+        <p id="status" role="status"></p>
+      </footer>
+    </div>
+  </main>
+  <script src="../night-relay-art/scene.js"></script>
+  <script src="game.js"></script>
+</body>
 </html>
