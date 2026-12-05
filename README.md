@@ -78,10 +78,10 @@ The two builds use the same [shadow-hiding prompt](evals/cases/shadow-cover.md).
 
 | Without Shodote | With Shodote |
 | --- | --- |
-| ![A training dialog overlays the roster and repeats the full stat list in two columns](evals/results/training-choice-off.png) | ![The profile shows Field Drill selected with current and resulting values on the existing stat rows](evals/results/training-choice-shodote.png) |
+| ![A fantasy RPG camp with a full stat comparison dialog over the character sheet](evals/results/training-choice-off.png) | ![A fantasy RPG camp with Mira's portrait and Field Drill's changes in her character sheet](evals/results/training-choice-shodote.png) |
 | A dialog compares both options at once, with a sentence explaining the arrows and separate stat lists for each drill. | The selected drill previews changes in the existing character profile. The cost, exact values, and Confirm and Cancel actions are visible together. |
 
-Open either build’s `index.html` after downloading the repo. [Without Shodote](evals/results/training-choice-off/index.html) · [With Shodote](evals/results/training-choice-shodote/index.html)
+Both builds share the same camp art and styling. Open either build’s `index.html` after downloading the repo. [Without Shodote](evals/results/training-choice-off/index.html) · [With Shodote](evals/results/training-choice-shodote/index.html)
 
 ## How Shodote works
 

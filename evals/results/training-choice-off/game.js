@@ -46,7 +46,7 @@ function statEntry(label, current, next = current) {
 
 function renderProfile() {
   const character = selectedCharacter();
-  document.querySelector('#crest').textContent = character.name[0];
+  document.querySelector('.game').dataset.activeCharacter = character.id;
   characterName.textContent = character.name;
   document.querySelector('#character-role').textContent = character.role;
   stats.replaceChildren(...statFields.map(([key, label]) => statEntry(label, character[key])));

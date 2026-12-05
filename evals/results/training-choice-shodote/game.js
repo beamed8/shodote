@@ -70,7 +70,7 @@ function renderTraining() {
 
 function renderProfile() {
   const character = selectedCharacter();
-  document.querySelector('#crest').textContent = character.name[0];
+  document.querySelector('.game').dataset.activeCharacter = character.id;
   document.querySelector('#character-name').textContent = character.name;
   document.querySelector('#character-role').textContent = character.role;
   for (const button of rosterMenu.querySelectorAll('button')) {

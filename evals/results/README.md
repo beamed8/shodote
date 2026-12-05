@@ -10,6 +10,8 @@ We supplied the same [roster fixture](../training-fixture/index.html) and [train
 
 Browser checks covered both preview calculations, cancellation, applying Field Drill to Mira without changing Orrin, and opening the preview with Enter. The same checks at 390 px and 1024 px found no horizontal overflow. The screenshots show equivalent decision states. Actual player comprehension and time to choose remain unmeasured.
 
+After generation, both builds received the same [camp presentation and original art](emberwatch-art/README.md). The shared treatment keeps the separate dialog and in-place preview directly comparable. Character selection, stat changes, and training costs follow the original runs.
+
 ## Shadow cover in Night Relay
 
 We used the same [top-down stealth fixture](../stealth-fixture/index.html) and [prompt](../cases/shadow-cover.md) in two fresh Codex CLI sessions with GPT-6.2 Sol at medium reasoning. Shodote’s instructions were supplied inline for one run.
