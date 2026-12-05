@@ -40,6 +40,8 @@ If your agent takes project instructions directly, give it the contents of [`SKI
 
 ### Platformer · Switchyard
 
+> Add a wall jump to this platformer and make it available in the first room. Keep the existing movement controls and reset behavior.
+
 | Without Shodote | With Shodote |
 | --- | --- |
 | ![A platformer with an instruction below the playfield explaining how to wall jump](evals/results/wall-jump-off.png) | ![The same room with a reinforced edge on the first wall and no new instruction](evals/results/wall-jump-shodote.png) |
@@ -48,6 +50,8 @@ If your agent takes project instructions directly, give it the contents of [`SKI
 Both screenshots show the same inputs during the first wall encounter. Download or clone the repo and open either build’s `index.html` in your browser. [Without Shodote](evals/results/wall-jump-off/index.html) · [With Shodote](evals/results/wall-jump-shodote/index.html)
 
 ### Top-down stealth · Night Relay
+
+> Add a shadow-hiding mechanic to this top-down stealth game and make it available on the way to the exit. Keep the existing movement and restart controls.
 
 | Without Shodote | With Shodote |
 | --- | --- |
