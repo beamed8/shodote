@@ -2,28 +2,57 @@
 
 **Show, don’t tell, for game development agents.**
 
-Help players discover new mechanics through play. Shodote uses level design and gameplay feedback for the first encounter, with zero new instructional text by default. If the user asks for a written tutorial, it stays in the game.
+[![Format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-2b6cb0)](https://agentskills.io/specification)
+[![Engines: agnostic](https://img.shields.io/badge/engines-agnostic-167d78)](#how-shodote-works)
+[![Evaluation: A/B pilot](https://img.shields.io/badge/evaluation-A%2FB%20pilot-6d4bc3)](evals/results/README.md)
+[![Last commit](https://img.shields.io/github/last-commit/beamed8/shodote/main?logo=github&color=526173)](https://github.com/beamed8/shodote/commits/main/)
 
-Show a path with a lit opening, a worn surface, or the shape of the room. Show a wall jump with a reachable practice wall, a distinct contact pose, and room to try again. Use the cues that belong in the game’s world and build on what the player already knows.
+Teach a mechanic through the level itself. Frame an exit with light, let a worn surface catch the eye, or show a character bracing against a wall. Shodote gives your coding agent a way to build those moments into the playable path.
 
-| Without Shodote | With Shodote v2 |
+## Install
+
+Run this from your game project. The installer lets you choose your agent. [Skills CLI documentation](https://www.skills.sh/docs)
+
+```sh
+npx skills add beamed8/shodote --skill shodote
+```
+
+Then ask for a feature as you normally would.
+
+> Add a wall jump to this platformer and make it available in the first room.
+
+<details>
+<summary>Manual installation</summary>
+
+Copy the [`skills/shodote`](skills/shodote/) folder into one of these project directories, then start a fresh agent session.
+
+| Agent | Project directory |
 | --- | --- |
-| ![Wall contact with a persistent instruction below the game](evals/results/wall-jump-off.png) | ![Wall contact at the reinforced wall edge, with no gameplay text added](evals/results/wall-jump-v2.png) |
+| Codex | `.agents/skills/` |
+| Claude Code | `.claude/skills/` |
+| Other Agent Skills hosts | Your agent’s documented skill directory |
 
-Both screenshots come from the same input sequence on builds generated from the [same wall-jump prompt](evals/cases/wall-jump.md). See the [pilot and retest results](evals/results/README.md) to play each build.
+If your agent takes project instructions directly, give it the contents of [`SKILL.md`](skills/shodote/SKILL.md). The skill itself has no engine, tool, or runtime dependencies. [Agent Skills specification](https://agentskills.io/specification) · [Codex and Claude Code directory reference](https://developers.openai.com/api/reference/cli)
 
-## Try it in your project
+</details>
 
-Copy [`skills/shodote/`](skills/shodote/) from this repository into your game project:
+## Same prompt, two builds
 
-| Agent | Project-local destination |
+| Without Shodote | With Shodote |
 | --- | --- |
-| Codex | `.agents/skills/shodote/` |
-| Claude Code | `.claude/skills/shodote/` |
-| Other Agent Skills hosts | The project skill directory documented by the host |
+| ![A platformer with an instruction below the playfield explaining how to wall jump](evals/results/wall-jump-off.png) | ![The same room with a reinforced edge on the first wall and no new instruction](evals/results/wall-jump-shodote.png) |
+| A permanent sentence explains the wall jump. | A reinforced edge draws the eye. The character slides on contact and kicks away with a brief burst. |
 
-Open a new session and give the agent a normal game-development task, such as “Add a wall jump and make it available in the first room.” For tools without native skill loading, add the contents of [`SKILL.md`](skills/shodote/SKILL.md) to the session or project instructions. The skill itself has no engine, tool, or runtime dependencies. [Agent Skills specification](https://agentskills.io/specification) · [Codex and Claude Code directory reference](https://developers.openai.com/api/reference/cli)
+Both screenshots show the same inputs during the first wall encounter. Download or clone the repo and open either build’s `index.html` in your browser. [Without Shodote](evals/results/wall-jump-off/index.html) · [With Shodote](evals/results/wall-jump-shodote/index.html)
 
-## Compare the results
+## How Shodote works
 
-The [pilot protocol](evals/README.md) includes a small playable fixture, unchanged prompts for both conditions, and a rubric. One case asks for a mechanic in the first room. The other explicitly asks for a persistent written tutorial.
+- **Put the cue in the level.** Use geometry, sightlines, lighting, or wear that fits the game’s world.
+- **Give the player room to try.** Build a low-risk first encounter around controls the player already knows.
+- **Make the result visible.** Show contact, success, or failure through motion, animation, sound, or another change in the game.
+
+Shodote adds zero new instructional text by default. A written tutorial stays in the game when the user asks for one.
+
+## Try the evaluation
+
+The [pilot protocol](evals/README.md) includes the original platformer, exact prompts, and a rubric. The [results](evals/results/README.md) include the playable wall-jump and written-tutorial builds, what the browser checks covered, and what still needs player testing.

@@ -13,7 +13,7 @@ The [pilot and retest results](results/README.md) include playable builds for ea
 
 ## Run a pair
 
-1. Copy the same fixture bytes into two fresh directories. Record the fixture hash or commit, agent and model versions, settings, and run IDs.
+1. Copy the same fixture bytes into two fresh directories. Record the fixture hash or commit, agent and model, settings, and run IDs.
 2. Install only the Shodote directory into one copy using the agent's documented project path. Keep other settings and skills identical. Verify from the transcript or the host's diagnostics that Shodote was loaded. If the host skips it, record a discovery miss. Repeat separately with the skill explicitly loaded if you need to measure its behavior.
 3. Start fresh sessions. Send the selected prompt verbatim to each condition. Give both runs the same tools and budget. Save each resulting build, a diff, and the relevant evidence of skill activation. Repeat with the other case and alternate run order over replications.
 4. Give each build an anonymous ID before review. Open each at a fresh start. Collect player observations before exposing the implementation or condition. Keep any known mappings and assumptions in the results.
