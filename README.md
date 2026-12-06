@@ -1,4 +1,4 @@
-# Shodote
+# ![Shodote](assets/shodote-banner.png)
 
 **Show, don’t tell, for game development agents.**
 
